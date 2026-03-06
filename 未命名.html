@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OUR TENTH - 耀文亚轩十周年纪念</title>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+
+        :root {
+            --main-color: #FF4399; /* 主题色FF4399 */
+            --light-pink: #FFE6F2;
+            --white: #FFFFFF;
+            --soft-gray: #F8F8F8;
+            --dark-pink: #E83A8C;
+        }
+
+        body {
+            background-color: var(--soft-gray);
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ff4399' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        /* 顶部横幅 - 原主题图片 */
+        .banner {
+            width: 100%;
+            height: 500px;
+            background: url("https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/e81b7a7aaef3416e9f74fe619c99f523.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=2026030617152243291B15236D18F8DEF5&rrcfp=8a172a1a&x-expires=1773393323&x-signature=Q2Fbs0f3bxu%2F%2FClnAUT7CJ8Yn5M%3D") no-repeat center center;
+            background-size: contain;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        /* 新增开篇寄语区域 */
+        .opening-message {
+            max-width: 900px;
+            margin: 0 auto 40px;
+            padding: 30px;
+            background-color: var(--white);
+            border-radius: 20px;
+            border: 2px solid var(--light-pink);
+            box-shadow: 0 4px 16px rgba(255, 67, 153, 0.1);
+            color: #555;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .opening-message p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .opening-message p:first-child {
+            color: var(--main-color);
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .opening-message p:last-child {
+            text-align: center;
+            color: var(--dark-pink);
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        /* 核心文案区域 - 滚动轮播效果 */
+        .core-slogan {
+            text-align: center;
+            color: var(--main-color);
+            margin: 30px 0;
+            padding: 20px;
+            background-color: var(--light-pink);
+            border-radius: 15px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            overflow: hidden;
+            position: relative;
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 滚动文案容器 */
+        .slogan-wrapper {
+            display: flex;
+            animation: scrollText 15s linear infinite;
+            position: absolute;
+            left: 0;
+        }
+
+        /* 单个文案样式 */
+        .slogan-item {
+            font-size: 20px;
+            line-height: 1.5;
+            font-style: italic;
+            font-weight: 500;
+            width: 800px;
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        /* 滚动动画 */
+        @keyframes scrollText {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-2400px);
+            }
+        }
+
+        /* 鼠标悬停暂停动画 */
+        .core-slogan:hover .slogan-wrapper {
+            animation-play-state: paused;
+        }
+
+        .date-tag {
+            text-align: center;
+            color: var(--dark-pink);
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 标题样式 */
+        .shop-title {
+            text-align: center;
+            color: var(--main-color);
+            margin-bottom: 40px;
+        }
+
+        .shop-title h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .shop-title h2::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--main-color);
+            border-radius: 3px;
+        }
+
+        .shop-title p {
+            font-size: 16px;
+            color: var(--dark-pink);
+            margin-top: 15px;
+        }
+
+        /* 留言表单区域 */
+        .message-section {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 24px rgba(255, 67, 153, 0.1);
+            margin-bottom: 50px;
+            border: 2px solid var(--light-pink);
+        }
+
+        /* 新增引导文案样式 */
+        .guide-text {
+            color: var(--dark-pink);
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--main-color);
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--light-pink);
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            resize: none;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--main-color);
+            box-shadow: 0 0 8px rgba(255, 67, 153, 0.2);
+        }
+
+        .submit-btn {
+            background-color: var(--main-color);
+            color: var(--white);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto 20px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--dark-pink);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 67, 153, 0.3);
+        }
+
+        /* 解锁奖状按钮样式 */
+        .unlock-btn {
+            background-color: var(--light-pink);
+            color: var(--main-color);
+            border: 2px solid var(--main-color);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: not-allowed;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .unlock-btn.active {
+            background-color: var(--main-color);
+            color: var(--white);
+            cursor: pointer;
+            opacity: 1;
+        }
+
+        .unlock-btn.active:hover {
+            background-color: var(--dark-pink);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 67, 153, 0.3);
+        }
+
+        /* 留言卡片预览区域 */
+        .preview-section {
+            display: none;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .preview-card {
+            width: 600px;
+            height: 400px;
+            background-color: var(--white);
+            border-radius: 20px;
+            margin: 0 auto 30px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--main-color);
+            box-shadow: 0 10px 30px rgba(255, 67, 153, 0.2);
+        }
+
+        .preview-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ff4399' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-header h3 {
+            color: var(--main-color);
+            font-size: 24px;
+            letter-spacing: 3px;
+        }
+
+        .card-body {
+            position: relative;
+            z-index: 1;
+            height: 200px;
+            overflow-y: auto;
+        }
+
+        .card-id {
+            font-weight: 600;
+            color: var(--dark-pink);
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .card-message {
+            color: #333;
+            font-size: 16px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        /* 卡片底部文案 */
+        .card-footer {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 1;
+            color: var(--main-color);
+            font-size: 14px;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .download-btn {
+            background-color: var(--white);
+            color: var(--main-color);
+            border: 2px solid var(--main-color);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background-color: var(--main-color);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 67, 153, 0.3);
+        }
+
+        /* 留言墙 */
+        .message-wall {
+            margin-top: 60px;
+            margin-bottom: 60px; /* 增加底部间距，给页尾图片留出空间 */
+        }
+
+        .message-wall h3 {
+            text-align: center;
+            color: var(--main-color);
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        .message-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .message-item {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid var(--light-pink);
+            box-shadow: 0 4px 12px rgba(255, 67, 153, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .message-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 67, 153, 0.15);
+        }
+
+        .message-item .id {
+            color: var(--dark-pink);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .message-item .content {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* 页尾图片区域 */
+        .footer-banner {
+            width: 100%;
+            height: 600px; /* 适配新图片尺寸 */
+            background: url("https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/ea94500a6ca74b88aa6767c50f3cee9b.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=2026030617385831B8C1B0452B24F75B22&rrcfp=8a172a1a&x-expires=1773394738&x-signature=H61X3CKhkUVZmmB43Rr59Y7UUYg%3D") no-repeat center center;
+            background-size: contain;
+            margin: 40px 0 20px;
+        }
+
+        /* 页尾署名 */
+        .footer-signature {
+            text-align: center;
+            color: var(--dark-pink);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+        }
+
+        /* 奖状弹窗样式 */
+        .certificate-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .certificate-img {
+            width: 100%;
+            height: auto;
+            border: 5px solid var(--white);
+            border-radius: 10px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--main-color);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .download-cert-btn {
+            margin-top: 20px;
+            background-color: var(--main-color);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .download-cert-btn:hover {
+            background-color: var(--dark-pink);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 67, 153, 0.3);
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .banner {
+                height: 300px;
+            }
+            .core-slogan {
+                max-width: 90%;
+                height: 70px;
+            }
+            .slogan-item {
+                width: 100%;
+                font-size: 16px;
+            }
+            @keyframes scrollText {
+                0% {
+                    transform: translateX(0);
+                }
+                100% {
+                    transform: translateX(-300%);
+                }
+            }
+            .preview-card {
+                width: 100%;
+                height: 350px;
+            }
+            .message-section {
+                padding: 25px;
+            }
+            .opening-message {
+                padding: 20px;
+                font-size: 14px;
+            }
+            .opening-message p:first-child {
+                font-size: 16px;
+            }
+            /* 移动端页尾图片适配 */
+            .footer-banner {
+                height: 350px;
+            }
+            .footer-signature {
+                font-size: 16px;
+            }
+            .guide-text {
+                font-size: 14px;
+            }
+            .unlock-btn, .submit-btn {
+                padding: 12px 30px;
+                font-size: 14px;
+            }
+            .close-modal {
+                top: -15px;
+                right: -15px;
+                width: 35px;
+                height: 35px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部主题图片 -->
+    <div class="banner"></div>
+
+    <!-- 开篇寄语区域 -->
+    <div class="opening-message">
+        <p>亲爱的小厨宝宝们 ：</p>
+        <p>“爱就像理不清的小狗毛，乱糟糟理不清，却满满都是偏爱”</p>
+        <p>时光匆匆，自刘耀文与宋亚轩相识相伴至今，已然即将走过十个春秋。这十年里，有并肩成长的欢笑，有彼此支撑的温暖，每一段回忆都格外珍贵。也是因为有他们，才有了这么温暖的厨国，还有因为爱而聚集在一起的小厨宝宝们.</p>
+        <p>值此十周年之际，我们诚挚地邀请你在这个页面，留下你想对碗盆宝宝说的话。</p>
+        <p>愿碗盆宝宝接下来的日子，每一步都向着圆满与热爱奔赴，心与心瞄准同一个方向 稳稳落在彼此生命里 正中十环。</p>
+        <p>刘耀文 宋亚轩 有爱的小厨们</p>
+    </div>
+
+    <!-- 核心文案滚动区域 -->
+    <div class="core-slogan">
+        <div class="slogan-wrapper">
+            <div class="slogan-item">爱是理不清的小狗毛</div>
+            <div class="slogan-item">让我们一起命中十环</div>
+            <div class="slogan-item">给初恋之神写一生的信</div>
+            <div class="slogan-item">爱是理不清的小狗毛</div>
+            <div class="slogan-item">让我们一起命中十环</div>
+            <div class="slogan-item">给初恋之神写一生的信</div>
+        </div>
+    </div>
+
+    <!-- 时间标签 -->
+    <div class="date-tag">2016.03.29 - 2026.03.29 并肩成长的第十年</div>
+
+    <div class="container">
+        <!-- 标题 -->
+        <div class="shop-title">
+            <h2>小厨的祝福</h2>
+            <p>把温柔的话，说给耀文亚轩听</p>
+        </div>
+
+        <!-- 留言表单 -->
+        <div class="message-section">
+            <!-- 新增引导文案 -->
+            <div class="guide-text">恭喜宝宝和碗盆宝宝一起踏入第十年，可以在留言后解锁十周年小奖状噢。</div>
+            
+            <div class="form-group">
+                <label for="fan-id">你的小厨ID</label>
+                <input type="text" id="fan-id" placeholder="请输入你的专属ID" required>
+            </div>
+            <div class="form-group">
+                <label for="fan-message">想对耀文亚轩说的话</label>
+                <textarea id="fan-message" rows="6" placeholder="写下你对他们十周年的祝福吧..." required></textarea>
+            </div>
+            <button class="submit-btn" onclick="createMessage()">提交祝福</button>
+            <!-- 新增解锁奖状按钮 -->
+            <button class="unlock-btn" id="unlockBtn" onclick="openCertificateModal()">按此解锁十周年小奖状</button>
+        </div>
+
+        <!-- 留言预览与下载 -->
+        <div class="preview-section" id="preview-section">
+            <h3 style="color: var(--main-color); margin-bottom: 20px;">你的专属祝福卡片</h3>
+            <div class="preview-card" id="preview-card">
+                <div class="card-header">
+                    <h3>OUR TENTH</h3>
+                </div>
+                <div class="card-body">
+                    <div class="card-id" id="preview-id"></div>
+                    <div class="card-message" id="preview-message"></div>
+                </div>
+                <div class="card-footer">
+                    爱是理不清的小狗毛<br>
+                    让我们一起命中十环<br>
+                    给初恋之神写一生的信
+                </div>
+            </div>
+            <button class="download-btn" onclick="downloadImage()">下载祝福卡片</button>
+        </div>
+
+        <!-- 留言墙 -->
+        <div class="message-wall">
+            <h3>小厨们的祝福墙</h3>
+            <div class="message-list" id="message-list"></div>
+        </div>
+    </div>
+
+    <!-- 页尾图片 -->
+    <div class="footer-banner"></div>
+
+    <!-- 页尾署名 -->
+    <div class="footer-signature">@饭碗不离盆</div>
+
+    <!-- 奖状弹窗 -->
+    <div class="certificate-modal" id="certModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeCertificateModal()">×</button>
+            <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/6be03da732c448dbadc94b9b3b65c566.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=2026030617453613D3603EBBC2D9F6F775&rrcfp=8a172a1a&x-expires=1773395136&x-signature=1WIJ39TqO6WYKqN8FLO6BUW3wmI%3D" alt="十周年小奖状" class="certificate-img" id="certImg">
+            <button class="download-cert-btn" onclick="downloadCertificate()">下载高清奖状</button>
+        </div>
+    </div>
+
+    <script>
+        // 存储所有留言
+        let messages = [];
+        // 标记是否已留言
+        let hasMessage = false;
+        // 获取解锁按钮
+        const unlockBtn = document.getElementById('unlockBtn');
+        // 获取奖状弹窗
+        const certModal = document.getElementById('certModal');
+
+        // 提交留言
+        function createMessage() {
+            const fanId = document.getElementById('fan-id').value.trim();
+            const fanMessage = document.getElementById('fan-message').value.trim();
+
+            if (!fanId || !fanMessage) {
+                alert('请填写完整的ID和祝福内容哦～');
+                return;
+            }
+
+            // 标记已留言，激活解锁按钮
+            hasMessage = true;
+            unlockBtn.classList.add('active');
+
+            // 保存留言
+            const messageObj = {
+                id: fanId,
+                content: fanMessage,
+                time: new Date().toLocaleString()
+            };
+            messages.unshift(messageObj);
+
+            // 显示预览区域
+            const previewSection = document.getElementById('preview-section');
+            previewSection.style.display = 'block';
+
+            // 填充预览卡片内容
+            document.getElementById('preview-id').textContent = `「${fanId}」`;
+            document.getElementById('preview-message').textContent = fanMessage;
+
+            // 更新留言墙
+            updateMessageWall();
+
+            // 清空表单
+            document.getElementById('fan-id').value = '';
+            document.getElementById('fan-message').value = '';
+
+            // 滚动到预览区域
+            previewSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 更新留言墙
+        function updateMessageWall() {
+            const messageList = document.getElementById('message-list');
+            messageList.innerHTML = '';
+
+            messages.forEach(item => {
+                const messageItem = document.createElement('div');
+                messageItem.className = 'message-item';
+                messageItem.innerHTML = `
+                    <div class="id">${item.id}</div>
+                    <div class="content">${item.content}</div>
+                `;
+                messageList.appendChild(messageItem);
+            });
+        }
+
+        // 下载留言图片
+        function downloadImage() {
+            const previewCard = document.getElementById('preview-card');
+            // 设置图片分辨率
+            html2canvas(previewCard, {
+                scale: 2, // 2倍分辨率，保证清晰
+                useCORS: true,
+                backgroundColor: '#ffffff'
+            }).then(canvas => {
+                // 创建下载链接
+                const link = document.createElement('a');
+                link.download = `OUR_TENTH_${Date.now()}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+
+        // 打开奖状弹窗
+        function openCertificateModal() {
+            // 未留言时提示
+            if (!hasMessage) {
+                alert('请先提交你的祝福，才能解锁十周年小奖状哦～');
+                return;
+            }
+            // 显示弹窗
+            certModal.style.display = 'flex';
+        }
+
+        // 关闭奖状弹窗
+        function closeCertificateModal() {
+            certModal.style.display = 'none';
+        }
+
+        // 修复后的下载高清奖状函数
+        function downloadCertificate() {
+            const certImg = document.getElementById('certImg');
+            
+            // 先检查图片是否加载完成
+            if (!certImg.complete) {
+                alert('图片正在加载中，请稍等片刻再试～');
+                return;
+            }
+
+            // 创建临时canvas来绘制图片
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // 设置canvas尺寸为图片实际尺寸（保证高清）
+            canvas.width = certImg.naturalWidth || certImg.width;
+            canvas.height = certImg.naturalHeight || certImg.height;
+            
+            // 绘制图片到canvas
+            ctx.drawImage(certImg, 0, 0, canvas.width, canvas.height);
+            
+            try {
+                // 创建下载链接
+                const link = document.createElement('a');
+                link.download = `十周年小奖状_${Date.now()}.png`;
+                // 将canvas转为图片URL
+                link.href = canvas.toDataURL('image/png', 1.0); // 1.0表示最高质量
+                link.click();
+            } catch (error) {
+                // 备用方案：降级使用原链接下载（提示用户可能的跨域问题）
+                alert('高清下载失败，尝试普通下载模式～');
+                const link = document.createElement('a');
+                link.download = `十周年小奖状_${Date.now()}.png`;
+                link.href = certImg.src;
+                link.target = '_blank';
+                link.click();
+            }
+        }
+
+        // 点击弹窗外区域关闭弹窗
+        window.onclick = function(event) {
+            if (event.target === certModal) {
+                closeCertificateModal();
+            }
+        }
+    </script>
+</body>
+</html>
